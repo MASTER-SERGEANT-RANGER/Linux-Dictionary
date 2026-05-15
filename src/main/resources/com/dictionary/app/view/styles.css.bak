@@ -1,0 +1,558 @@
+/* ============================================================
+   MASTER SERGEANT DICTIONARY — REFINED EDITORIAL THEME
+   Aesthetic: Premium reference book meets modern software
+   Light: Warm ivory surfaces, deep ink typography
+   Dark:  Layered midnight surfaces, luminous text
+   ============================================================ */
+
+/* ── Custom font loading ────────────────────────────────────── */
+/* Fonts loaded via Main.java Font.loadFont() from /fonts/ */
+
+/* ── Root — Light Mode ──────────────────────────────────────── */
+.root {
+    /* Surfaces */
+    -app-bg:              #f7f5f0;
+    -app-surface:         #ffffff;
+    -app-surface-2:       #f2efea;
+    -app-surface-3:       #e8e4dc;
+    -app-border:          #ddd8ce;
+    -app-border-subtle:   #edeae4;
+
+    /* Typography */
+    -app-ink:             #1a1814;
+    -app-ink-2:           #4a4540;
+    -app-ink-3:           #8a847c;
+    -app-ink-muted:       #b0aa9f;
+
+    /* Accent — deep teal */
+    -app-accent:          #0d7377;
+    -app-accent-hover:    #0a5f63;
+    -app-accent-light:    #e0f4f4;
+    -app-accent-subtle:   #f0fafa;
+
+    /* Semantic */
+    -app-noun:            #1d6fa4;
+    -app-verb:            #c0392b;
+    -app-adjective:       #d68910;
+    -app-adverb:          #7d3c98;
+    -app-pronoun:         #148f77;
+    -app-preposition:     #2e4057;
+
+    /* Feedback */
+    -app-success:         #1a7a5e;
+    -app-warning:         #c87f0a;
+    -app-fav:             #e67e22;
+
+    /* Dimensions */
+    -radius-sm:           4px;
+    -radius-md:           8px;
+    -radius-lg:           16px;
+    -radius-pill:         999px;
+
+    -fx-font-family: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -app-bg;
+}
+
+/* ── Root — Dark Mode ───────────────────────────────────────── */
+.root.dark-theme {
+    -app-bg:              #11111b;
+    -app-surface:         #1e1e2e;
+    -app-surface-2:       #24243e;
+    -app-surface-3:       #2d2d4a;
+    -app-border:          #383856;
+    -app-border-subtle:   #2a2a44;
+
+    -app-ink:             #cdd6f4;
+    -app-ink-2:           #a6adc8;
+    -app-ink-3:           #7480a0;
+    -app-ink-muted:       #4a5070;
+
+    -app-accent:          #89dceb;
+    -app-accent-hover:    #74c7d6;
+    -app-accent-light:    #1e3a40;
+    -app-accent-subtle:   #162830;
+
+    -app-noun:            #89b4fa;
+    -app-verb:            #f38ba8;
+    -app-adjective:       #fab387;
+    -app-adverb:          #cba6f7;
+    -app-pronoun:         #a6e3a1;
+    -app-preposition:     #94e2d5;
+
+    -app-success:         #a6e3a1;
+    -app-fav:             #f9e2af;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MENU BAR
+══════════════════════════════════════════════════════════════ */
+.menu-bar {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 3 12;
+}
+.menu-bar .label       { -fx-text-fill: -app-ink-2; -fx-font-size: 13px; }
+.menu-bar .menu-button { -fx-background-color: transparent; -fx-padding: 4 10; }
+.menu-bar .menu-button:hover,
+.menu-bar .menu-button:showing {
+    -fx-background-color: -app-accent-light;
+    -fx-background-radius: -radius-sm;
+}
+.menu-bar .menu-button:hover .label,
+.menu-bar .menu-button:showing .label { -fx-text-fill: -app-accent; }
+
+.context-menu {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: -radius-md;
+    -fx-border-radius: -radius-md;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 4);
+    -fx-padding: 4;
+}
+.menu-item { -fx-background-color: transparent; -fx-padding: 7 14; -fx-background-radius: -radius-sm; }
+.menu-item .label { -fx-text-fill: -app-ink-2; -fx-font-size: 13px; }
+.menu-item:focused, .menu-item:hover {
+    -fx-background-color: -app-accent-light;
+}
+.menu-item:focused .label, .menu-item:hover .label { -fx-text-fill: -app-accent; }
+.separator .line { -fx-border-color: -app-border; -fx-border-width: 1 0 0 0; }
+
+/* ══════════════════════════════════════════════════════════════
+   SPLIT PANE
+══════════════════════════════════════════════════════════════ */
+.split-pane { -fx-background-color: -app-bg; -fx-padding: 0; }
+.split-pane > .split-pane-divider {
+    -fx-background-color: -app-border;
+    -fx-padding: 0 1;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LEFT PANEL
+══════════════════════════════════════════════════════════════ */
+.left-panel {
+    -fx-background-color: -app-surface;
+    -fx-border-color:     -app-border;
+    -fx-border-width:     0 1 0 0;
+}
+
+.panel-header {
+    -fx-background-color: -app-surface;
+    -fx-padding:          18 16 12 16;
+    -fx-spacing:          10;
+    -fx-border-color:     -app-border;
+    -fx-border-width:     0 0 1 0;
+}
+
+.app-title {
+    -fx-font-family:   "IBM Plex Serif", "Georgia", serif;
+    -fx-font-size:     22px;
+    -fx-font-weight:   bold;
+    -fx-text-fill:     -app-ink;
+    -fx-letter-spacing: -0.5px;
+}
+
+/* ── Search box ─────────────────────────────────────────────── */
+.search-box { -fx-spacing: 6; }
+
+.search-input {
+    -fx-background-color: -app-surface-2;
+    -fx-background-radius: -radius-md;
+    -fx-border-color:      -app-border;
+    -fx-border-radius:     -radius-md;
+    -fx-border-width:      1.5;
+    -fx-text-fill:         -app-ink;
+    -fx-prompt-text-fill:  -app-ink-muted;
+    -fx-font-size:         14px;
+    -fx-padding:           9 12;
+    -fx-pref-height:       38;
+}
+.search-input:focused {
+    -fx-background-color: -app-surface;
+    -fx-border-color:     -app-accent;
+    -fx-effect: dropshadow(gaussian, rgba(13,115,119,0.18), 6, 0, 0, 0);
+}
+
+.search-button {
+    -fx-background-color:  -app-accent;
+    -fx-text-fill:         white;
+    -fx-background-radius: -radius-md;
+    -fx-border-width:      0;
+    -fx-font-size:         15px;
+    -fx-pref-height:       38;
+    -fx-pref-width:        38;
+    -fx-cursor:            hand;
+}
+.search-button:hover { -fx-background-color: -app-accent-hover; }
+.search-button:pressed { -fx-scale-x: 0.95; -fx-scale-y: 0.95; }
+
+.word-count {
+    -fx-text-fill:  -app-ink-muted;
+    -fx-font-size:  12px;
+    -fx-padding:    0 2;
+}
+
+/* ── Filter tabs ────────────────────────────────────────────── */
+.filter-tabs {
+    -fx-background-color: -app-surface;
+    -fx-border-color:     -app-border;
+    -fx-border-width:     0 0 1 0;
+    -fx-padding:          0 12;
+    -fx-spacing:          0;
+}
+.filter-tab {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -app-ink-3;
+    -fx-font-size:        13px;
+    -fx-font-weight:      normal;
+    -fx-padding:          10 14;
+    -fx-border-color:     transparent;
+    -fx-border-width:     0 0 2 0;
+    -fx-background-radius: 0;
+    -fx-cursor:           hand;
+}
+.filter-tab:hover  { -fx-text-fill: -app-ink; }
+.filter-tab:selected {
+    -fx-text-fill:    -app-accent;
+    -fx-border-color: -app-accent;
+    -fx-font-weight:  bold;
+}
+
+/* ── Word list ──────────────────────────────────────────────── */
+.word-list {
+    -fx-background-color: transparent;
+    -fx-border-width:     0;
+    -fx-padding:          4 0;
+}
+.word-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -app-ink-2;
+    -fx-font-size:        14px;
+    -fx-padding:          10 20;
+    -fx-border-color:     transparent;
+    -fx-border-width:     0 0 0 3;
+}
+.word-list .list-cell:odd  { -fx-background-color: transparent; }
+.word-list .list-cell:even { -fx-background-color: transparent; }
+.word-list .list-cell:hover {
+    -fx-background-color: -app-accent-subtle;
+    -fx-text-fill:        -app-ink;
+    -fx-border-color:     transparent transparent transparent -app-border;
+}
+.word-list .list-cell:selected {
+    -fx-background-color: -app-accent-light;
+    -fx-text-fill:        -app-accent;
+    -fx-font-weight:      bold;
+    -fx-border-color:     transparent transparent transparent -app-accent;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RIGHT PANEL — DEFINITION DISPLAY
+══════════════════════════════════════════════════════════════ */
+.definition-scroll-pane,
+.definition-scroll-pane > .viewport {
+    -fx-background-color: -app-bg;
+    -fx-border-width:     0;
+}
+
+.definition-pane {
+    -fx-background-color: -app-bg;
+    -fx-padding:          36 48 48 48;
+    -fx-spacing:          0;
+}
+
+/* ── Welcome ────────────────────────────────────────────────── */
+.welcome-pane  { -fx-padding: 80 40; -fx-spacing: 16; }
+.welcome-icon  { -fx-font-size: 56px; -fx-opacity: 0.4; }
+.welcome-text  { -fx-font-size: 17px; -fx-text-fill: -app-ink-3; }
+.welcome-subtext { -fx-font-size: 14px; -fx-text-fill: -app-ink-muted; }
+
+/* ── Word header ────────────────────────────────────────────── */
+.definition-content { -fx-spacing: 20; }
+
+.word-header-container { -fx-spacing: 16; -fx-alignment: CENTER_LEFT; }
+
+.word-header {
+    -fx-font-family:    "IBM Plex Serif", "Georgia", serif;
+    -fx-font-size:      42px;
+    -fx-font-weight:    bold;
+    -fx-text-fill:      -app-ink;
+    -fx-letter-spacing: -1px;
+}
+
+.pronunciation {
+    -fx-font-size:   17px;
+    -fx-text-fill:   -app-ink-3;
+    -fx-font-style:  italic;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
+    -fx-padding:     2 0 0 0;
+}
+
+/* ── Action buttons ─────────────────────────────────────────── */
+.header-actions { -fx-spacing: 8; }
+
+.action-button {
+    -fx-background-color:  -app-surface-2;
+    -fx-text-fill:         -app-ink-2;
+    -fx-border-color:      -app-border;
+    -fx-border-radius:     -radius-md;
+    -fx-background-radius: -radius-md;
+    -fx-border-width:      1;
+    -fx-padding:           7 14;
+    -fx-font-size:         13px;
+    -fx-cursor:            hand;
+}
+.action-button:hover {
+    -fx-background-color: -app-surface-3;
+    -fx-text-fill:        -app-ink;
+}
+
+.audio-button {
+    -fx-background-color:  -app-accent;
+    -fx-text-fill:         white;
+    -fx-border-width:      0;
+}
+.audio-button:hover  { -fx-background-color: -app-accent-hover; }
+.audio-button:pressed { -fx-scale-x: 0.96; -fx-scale-y: 0.96; }
+
+/* ── Divider ────────────────────────────────────────────────── */
+.separator > .line {
+    -fx-border-color:  -app-border;
+    -fx-border-width:  1 0 0 0;
+}
+
+/* ── Part-of-speech badges ──────────────────────────────────── */
+.pos-badge {
+    -fx-text-fill:         white;
+    -fx-padding:           4 11;
+    -fx-background-radius: -radius-pill;
+    -fx-font-size:         11px;
+    -fx-font-weight:       bold;
+    -fx-letter-spacing:    0.8px;
+}
+.pos-noun        { -fx-background-color: -app-noun; }
+.pos-verb        { -fx-background-color: -app-verb; }
+.pos-adjective   { -fx-background-color: -app-adjective; }
+.pos-adverb      { -fx-background-color: -app-adverb; }
+.pos-pronoun     { -fx-background-color: -app-pronoun; }
+.pos-preposition { -fx-background-color: -app-preposition; }
+.pos-unknown     { -fx-background-color: -app-ink-3; }
+
+/* ── Definitions ────────────────────────────────────────────── */
+.definitions-container { -fx-spacing: 20; }
+
+.definition-list {
+    -fx-spacing:  12;
+    -fx-padding:  8 0 8 24;
+}
+.definition-item { -fx-spacing: 4; }
+
+.definition-number {
+    -fx-text-fill:   -app-accent;
+    -fx-font-weight: bold;
+    -fx-font-size:   14px;
+    -fx-min-width:   20;
+}
+.definition-text {
+    -fx-text-fill:   -app-ink;
+    -fx-font-size:   15px;
+    -fx-wrap-text:   true;
+    -fx-line-spacing: 3;
+}
+.example-sentence {
+    -fx-text-fill:   -app-ink-3;
+    -fx-font-style:  italic;
+    -fx-font-size:   14px;
+    -fx-padding:     0 0 0 20;
+    -fx-wrap-text:   true;
+    -fx-border-color: transparent transparent transparent -app-border;
+    -fx-border-width: 0 0 0 2;
+    -fx-line-spacing: 2;
+}
+
+/* ── Sections ───────────────────────────────────────────────── */
+.section { -fx-spacing: 12; }
+.section-title {
+    -fx-font-size:   13px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.8px;
+    -fx-text-fill:   -app-ink-3;
+}
+
+/* ── Synonym hyperlinks ─────────────────────────────────────── */
+.synonyms-pane { -fx-padding: 0; -fx-hgap: 8; -fx-vgap: 8; }
+
+.synonym-link {
+    -fx-background-color:  -app-accent-light;
+    -fx-text-fill:         -app-accent;
+    -fx-border-color:      -app-accent-light;
+    -fx-border-radius:     -radius-pill;
+    -fx-background-radius: -radius-pill;
+    -fx-padding:           5 13;
+    -fx-font-size:         13px;
+    -fx-underline:         false;
+    -fx-cursor:            hand;
+}
+.synonym-link:hover {
+    -fx-background-color: -app-accent;
+    -fx-text-fill:        white;
+    -fx-effect: dropshadow(gaussian, rgba(13,115,119,0.25), 6, 0, 0, 2);
+}
+
+/* ── Etymology ──────────────────────────────────────────────── */
+.etymology-text {
+    -fx-text-fill:   -app-ink-3;
+    -fx-font-style:  italic;
+    -fx-font-size:   13px;
+    -fx-wrap-text:   true;
+    -fx-line-spacing: 3;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STATUS BAR
+══════════════════════════════════════════════════════════════ */
+.status-bar {
+    -fx-background-color: -app-surface;
+    -fx-border-color:     -app-border;
+    -fx-border-width:     1 0 0 0;
+    -fx-padding:          7 16;
+}
+.status-bar .label {
+    -fx-text-fill:  -app-ink-muted;
+    -fx-font-size:  12px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SCROLLBARS
+══════════════════════════════════════════════════════════════ */
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+.scroll-bar .thumb {
+    -fx-background-color:  -app-border;
+    -fx-background-radius: 4px;
+}
+.scroll-bar .thumb:hover { -fx-background-color: -app-ink-muted; }
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: -app-ink-muted;
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TOOLTIPS
+══════════════════════════════════════════════════════════════ */
+.tooltip {
+    -fx-background-color:  -app-ink;
+    -fx-text-fill:         -app-surface;
+    -fx-font-size:         12px;
+    -fx-padding:           6 10;
+    -fx-background-radius: -radius-md;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
+    -fx-wrap-text:         true;
+    -fx-max-width:         300px;
+}
+
+/* ── Synonym definition tooltip ─────────────────────────────── */
+.synonym-tooltip {
+    -fx-background-color:  -app-surface;
+    -fx-border-color:      -app-border;
+    -fx-border-width:      1;
+    -fx-border-radius:     -radius-md;
+    -fx-background-radius: -radius-md;
+    -fx-padding:           12 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 4);
+    -fx-max-width:         280px;
+}
+.synonym-tooltip-word  { -fx-font-weight: bold; -fx-text-fill: -app-ink; -fx-font-size: 14px; }
+.synonym-tooltip-def   { -fx-text-fill: -app-ink-2; -fx-font-size: 13px; -fx-wrap-text: true; }
+
+/* ══════════════════════════════════════════════════════════════
+   SPLASH SCREEN
+══════════════════════════════════════════════════════════════ */
+.splash-root {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: -radius-lg;
+}
+.splash-title {
+    -fx-font-family:   "IBM Plex Serif", "Georgia", serif;
+    -fx-font-size:     32px;
+    -fx-font-weight:   bold;
+    -fx-text-fill:     -app-ink;
+}
+.splash-subtitle { -fx-font-size: 13px; -fx-text-fill: -app-ink-muted; }
+.splash-bar .bar { -fx-background-color: -app-accent; }
+.splash-bar      { -fx-background-color: -app-surface-3; -fx-background-radius: 4px; }
+
+/* ══════════════════════════════════════════════════════════════
+   FONT SIZE CLASSES (toggled by MainController)
+══════════════════════════════════════════════════════════════ */
+.root.font-sm  { -fx-font-size: 12px; }
+.root.font-md  { -fx-font-size: 14px; }
+.root.font-lg  { -fx-font-size: 16px; }
+.root.font-xl  { -fx-font-size: 18px; }
+
+/* ══════════════════════════════════════════════════════════════
+   DARK MODE OVERRIDES
+   (only things that need explicit override beyond CSS vars)
+══════════════════════════════════════════════════════════════ */
+.dark-theme .search-input {
+    -fx-background-color: -app-surface-2;
+    -fx-text-fill:        -app-ink;
+    -fx-prompt-text-fill: -app-ink-muted;
+    -fx-border-color:     -app-border;
+}
+.dark-theme .search-input:focused {
+    -fx-border-color: -app-accent;
+    -fx-background-color: -app-surface-3;
+}
+.dark-theme .word-list .list-cell {
+    -fx-text-fill: -app-ink-2;
+}
+.dark-theme .word-list .list-cell:selected {
+    -fx-background-color: -app-accent-light;
+    -fx-text-fill:        -app-accent;
+}
+.dark-theme .word-list .list-cell:hover {
+    -fx-background-color: -app-surface-3;
+    -fx-text-fill:        -app-ink;
+}
+.dark-theme .word-header    { -fx-text-fill: -app-ink; }
+.dark-theme .definition-text { -fx-text-fill: -app-ink; }
+.dark-theme .etymology-text  { -fx-text-fill: -app-ink-3; }
+.dark-theme .action-button {
+    -fx-background-color: -app-surface-2;
+    -fx-text-fill:        -app-ink-2;
+    -fx-border-color:     -app-border;
+}
+.dark-theme .synonym-link {
+    -fx-background-color: -app-accent-light;
+    -fx-text-fill:        -app-accent;
+}
+.dark-theme .synonym-link:hover {
+    -fx-background-color: -app-accent;
+    -fx-text-fill:        -app-surface;
+}
+.dark-theme .pos-badge { -fx-text-fill: -app-surface; }
+.dark-theme .status-bar { -fx-background-color: -app-surface; }
+.dark-theme .status-bar .label { -fx-text-fill: -app-ink-muted; }
+.dark-theme .context-menu { -fx-background-color: -app-surface-2; }
+.dark-theme .menu-item .label { -fx-text-fill: -app-ink-2; }
+.dark-theme .menu-item:hover .label { -fx-text-fill: -app-accent; }
+.dark-theme .menu-item:hover { -fx-background-color: -app-accent-light; }
+.dark-theme .tooltip {
+    -fx-background-color: -app-surface-3;
+    -fx-text-fill:        -app-ink;
+    -fx-border-color:     -app-border;
+    -fx-border-width:     1;
+}

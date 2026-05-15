@@ -1,0 +1,47 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# Database (large file — distribute separately)
+*.db
+*.db-shm
+*.db-wal
+
+# Wiktionary source (2.7GB — never commit)
+wiktionary.jsonl
+wiktionary_progress.txt
+wget-log
+words.txt
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.settings/
+.classpath
+.project
+
+# Build artifacts
+*.class
+*.jar
+*.war
+
+# Staging folders
+features/
+final_files/
+improvements/
+stubs/
+apply_fixes.sh
+deploy_*.sh
+fix_all.sh
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Personal config
+config.properties

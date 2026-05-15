@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane stylesheets="@styles.css" xmlns="http://javafx.com/javafx/19" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dictionary.app.controller.MainController"
+            
+            >
+    
+    <!-- Top Menu Bar -->
+    <top>
+        <VBox>
+            <!-- Menu Bar -->
+            <MenuBar fx:id="menuBar" styleClass="menu-bar">
+                <Menu text="File">
+                    <MenuItem text="New Word..." fx:id="menuNewWord" onAction="#handleNewWord"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Import Dictionary..." fx:id="menuImport" onAction="#handleImport"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Export as PDF..." onAction="#handleExportPDF"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit"/>
+                </Menu>
+                
+                <Menu text="Edit">
+                    <MenuItem text="Preferences..." onAction="#handlePreferences" fx:id="menuPreferences"/>
+                </Menu>
+                
+                <Menu text="View">
+                    <CheckMenuItem text="Dark Mode" fx:id="menuDarkMode" onAction="#handleToggleDarkMode"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Increase Font Size" accelerator="Ctrl+EQUALS" onAction="#handleIncreaseFontSize"/>
+                    <MenuItem text="Decrease Font Size" accelerator="Ctrl+MINUS" onAction="#handleDecreaseFontSize"/>
+                    <MenuItem text="Reset Font Size" accelerator="Ctrl+DIGIT0" onAction="#handleResetFontSize"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Reading Mode" accelerator="Ctrl+R" onAction="#handleToggleReadingMode"/>
+                    <SeparatorMenuItem/>
+                    <Menu text="Theme">
+                        <items>
+                            <MenuItem text="Light"         onAction="#handleThemeLight"/>
+                            <MenuItem text="Dark"          onAction="#handleThemeDark"/>
+                            <MenuItem text="Sepia"         onAction="#handleThemeSepia"/>
+                            <MenuItem text="High Contrast" onAction="#handleThemeHC"/>
+                        </items>
+                    </Menu>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Statistics..." onAction="#handleShowStatistics"/>
+                </Menu>
+                
+                <Menu text="Help">
+                    <MenuItem text="User Guide" onAction="#handleUserGuide" fx:id="menuHelp"/>
+                    <MenuItem text="Keyboard Shortcuts" onAction="#handleKeyboardShortcuts"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="About" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+        </VBox>
+    </top>
+    
+    <!-- Main Content Area -->
+    <center>
+        <SplitPane fx:id="mainSplitPane" dividerPositions="0.35" styleClass="split-pane">
+            
+            <!-- LEFT PANEL: Search and Word List -->
+            <VBox styleClass="left-panel">
+                
+                <!-- Header Section -->
+                <VBox styleClass="panel-header">
+                    <Label text="Dictionary" styleClass="app-title"/>
+                    
+                    <!-- Search Box -->
+                    <HBox styleClass="search-box" spacing="5">
+                        <TextField fx:id="searchField" 
+                                   promptText="Search for a word..." 
+                                   styleClass="search-input"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="searchButton" 
+                                text="🔍" 
+                                styleClass="search-button"
+                                onAction="#handleSearch"/>
+                    </HBox>
+                    
+                    <!-- Word Count -->
+                    <Label fx:id="wordCountLabel" 
+                           text="0 words" 
+                           styleClass="word-count"/>
+                </VBox>
+                
+                <!-- Filter Tabs -->
+                <HBox styleClass="filter-tabs" spacing="0">
+                    <ToggleButton fx:id="tabAll" 
+                                  text="All" 
+                                  styleClass="filter-tab"
+                                  selected="true"
+                                  onAction="#handleFilterAll">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="filterToggleGroup"/>
+                        </toggleGroup>
+                    </ToggleButton>
+                    <ToggleButton fx:id="tabFavorites" 
+                                  text="Favorites" 
+                                  styleClass="filter-tab"
+                                  toggleGroup="$filterToggleGroup"
+                                  onAction="#handleFilterFavorites"/>
+                    <ToggleButton fx:id="tabRecent" 
+                                  text="Recent" 
+                                  styleClass="filter-tab"
+                                  toggleGroup="$filterToggleGroup"
+                                  onAction="#handleFilterRecent"/>
+                </HBox>
+                
+                <!-- Word List -->
+                <ListView fx:id="wordListView" 
+                          styleClass="word-list"
+                          VBox.vgrow="ALWAYS"/>
+                
+            </VBox>
+            
+            <!-- RIGHT PANEL: Definition Display -->
+            <ScrollPane fx:id="definitionScrollPane" 
+                        fitToWidth="true"
+                        styleClass="definition-scroll-pane">
+                
+                <VBox fx:id="definitionPane" 
+                      styleClass="definition-pane">
+                    
+                    <!-- Welcome Message (shown when no word is selected) -->
+                    <VBox fx:id="welcomePane" 
+                          styleClass="welcome-pane"
+                          alignment="CENTER"
+                          spacing="20">
+                        <Label text="📖" styleClass="welcome-icon"/>
+                        <Label text="Select a word to view its definition" 
+                               styleClass="welcome-text"/>
+                        <Label text="or search for a new word above" 
+                               styleClass="welcome-subtext"/>
+                    </VBox>
+                    
+                    <!-- Definition Content (shown when word is selected) -->
+                    <VBox fx:id="definitionContent" 
+                          styleClass="definition-content"
+                          visible="false"
+                          managed="false">
+                        
+                        <!-- Word Header -->
+                        <HBox styleClass="word-header-container" alignment="CENTER_LEFT">
+                            <Label fx:id="wordLabel" 
+                                   text="Word" 
+                                   styleClass="word-header"
+                                   HBox.hgrow="ALWAYS"/>
+                            
+                            <HBox styleClass="header-actions" spacing="10">
+                                <Button fx:id="btnPlayAudio" 
+                                        text="🔊 Play" 
+                                        styleClass="action-button, audio-button"
+                                        onAction="#handlePlayAudio"/>
+                                <Button fx:id="btnFavorite" 
+                                        text="⭐ Favorite" 
+                                        styleClass="action-button"
+                                        onAction="#handleToggleFavorite"/>
+                                <Button fx:id="btnCopy" 
+                                        text="📋 Copy" 
+                                        styleClass="action-button"
+                                        onAction="#handleCopyDefinition"/>
+                            </HBox>
+                        </HBox>
+                        
+                        <!-- Pronunciation -->
+                        <Label fx:id="pronunciationLabel" 
+                               text="/pronunciation/" 
+                               styleClass="pronunciation"/>
+                        
+                        <!-- Divider -->
+                        <Separator styleClass="divider"/>
+                        
+                        <!-- Definitions Container -->
+                        <VBox fx:id="definitionsContainer" 
+                              styleClass="definitions-container"/>
+                        
+                        <!-- Synonyms Section -->
+                        <VBox fx:id="synonymsSection" 
+                              styleClass="section"
+                              visible="false"
+                              managed="false">
+                            <Separator styleClass="divider"/>
+                            <Label text="Synonyms" styleClass="section-title, synonyms-title"/>
+                            <FlowPane fx:id="synonymsPane" 
+                                      styleClass="synonyms-pane"
+                                      hgap="8" 
+                                      vgap="8"/>
+                        </VBox>
+                        
+                        <!-- Etymology Section -->
+                        <VBox fx:id="etymologySection" 
+                              styleClass="section"
+                              visible="false"
+                              managed="false">
+                            <Separator styleClass="divider"/>
+                            <Label text="Etymology" styleClass="section-title, etymology-title"/>
+                            <Label fx:id="etymologyLabel" 
+                                   styleClass="etymology-text"
+                                   wrapText="true"/>
+                        </VBox>
+                        
+                    </VBox>
+                    
+                </VBox>
+                
+            </ScrollPane>
+            
+        </SplitPane>
+    </center>
+    
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <HBox styleClass="status-bar" spacing="20">
+            <Label fx:id="statusLabel" text="Ready" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statsLabel" text="0 words | 0 favorites"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
