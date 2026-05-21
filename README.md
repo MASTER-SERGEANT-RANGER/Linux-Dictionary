@@ -49,7 +49,7 @@ A comprehensive offline English dictionary built with JavaFX and SQLite, contain
 ## Running from Source
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/master-sergeant-dictionary.git
+git clone https://github.com/PhillipWanjiru/master-sergeant-dictionary.git
 cd master-sergeant-dictionary
 mvn clean compile
 mvn javafx:run

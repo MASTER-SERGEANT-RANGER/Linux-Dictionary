@@ -13,7 +13,7 @@ public class DatabaseConnection {
                 Connection c = DriverManager.getConnection("jdbc:sqlite:" + databasePath);
                 try (Statement s = c.createStatement()) {
                     s.execute("PRAGMA foreign_keys = ON;");
-                    s.execute("PRAGMA journal_mode = WAL;");
+                    s.execute("PRAGMA journal_mode = MEMORY;");
                 }
                 return c;
             } catch (Exception e) { throw new RuntimeException(e); }
@@ -31,7 +31,20 @@ public class DatabaseConnection {
 
     public Connection getConnection() throws SQLException {
         Connection c = threadConn.get();
-        if (c == null || c.isClosed()) { threadConn.remove(); c = threadConn.get(); }
+        try {
+            if (c == null || c.isClosed()) {
+                threadConn.remove();
+                // Re-resolve database path in case it changed (installed vs dev)
+                this.databasePath = ConfigManager.getInstance().getDatabasePath();
+                c = threadConn.get();
+            }
+            // Quick sanity check
+            c.createStatement().execute("SELECT 1");
+        } catch (Exception e) {
+            threadConn.remove();
+            this.databasePath = ConfigManager.getInstance().getDatabasePath();
+            c = threadConn.get();
+        }
         return c;
     }
 

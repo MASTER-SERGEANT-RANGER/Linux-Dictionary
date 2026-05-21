@@ -55,7 +55,7 @@ public class WordExportService {
         hCell.setBorder(Rectangle.NO_BORDER);
         hCell.setPadding(18);
 
-        Paragraph appTag = new Paragraph("MASTER SERGEANT DICTIONARY",
+        Paragraph appTag = new Paragraph("MAVERICK DICTIONARY",
             new Font(Font.HELVETICA, 8, Font.BOLD, new Color(200, 235, 237)));
         appTag.setSpacingAfter(4);
 

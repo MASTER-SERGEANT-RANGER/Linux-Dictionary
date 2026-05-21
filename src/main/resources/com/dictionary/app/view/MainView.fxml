@@ -70,7 +70,7 @@
                 
                 <!-- Header Section -->
                 <VBox styleClass="panel-header">
-                    <Label text="Dictionary" styleClass="app-title"/>
+                    <Label text="Maverick" styleClass="app-title"/>
                     
                     <!-- Search Box -->
                     <HBox styleClass="search-box" spacing="5">

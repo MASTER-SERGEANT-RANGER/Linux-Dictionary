@@ -311,6 +311,14 @@ public class MainController implements Initializable {
         if (query == null || query.trim().isEmpty()) { loadAllWords(); return; }
         final String q = query.trim();
         new Thread(() -> {
+            // Ensure connection is valid before searching
+            try {
+                com.dictionary.app.util.DatabaseConnection.getInstance().getConnection();
+            } catch (Exception e) {
+                javafx.application.Platform.runLater(() ->
+                    setStatus("Database error: " + e.getMessage()));
+                return;
+            }
             List<Word> r = sqliteRepo.findByPrefixLimited(q, MAX_RESULTS);
             if (r.size() < 5) r = sqliteRepo.searchLimited(q, MAX_RESULTS);
             final List<Word> results = r;

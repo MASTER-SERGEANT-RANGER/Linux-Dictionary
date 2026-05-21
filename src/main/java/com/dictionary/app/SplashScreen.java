@@ -25,12 +25,12 @@ public class SplashScreen extends Stage {
         Label icon = new Label("📖");
         icon.setStyle("-fx-font-size: 44px;");
 
-        Label title = new Label("Dictionary");
+        Label title = new Label("Maverick");
         title.setStyle(
             "-fx-font-family: 'IBM Plex Serif', Georgia, serif;" +
             "-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1a1814;");
 
-        Label subtitle = new Label("MASTER SERGEANT EDITION");
+        Label subtitle = new Label("MAVERICK EDITION");
         subtitle.setStyle("-fx-font-size: 11px; -fx-text-fill: #b0aa9f; -fx-letter-spacing: 2px;");
 
         progressBar = new ProgressBar(0);

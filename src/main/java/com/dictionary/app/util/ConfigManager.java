@@ -122,9 +122,7 @@ public class ConfigManager {
      * Get database path
      * @return database file path
      */
-    public String getDatabasePath() {
-        return getProperty("database.path", DEFAULT_DB_PATH);
-    }
+
     
     /**
      * Set database path
@@ -216,4 +214,48 @@ public class ConfigManager {
         );
         System.out.println("============================\n");
     }
+
+    public String getDatabasePath() {
+        String home = System.getProperty("user.home");
+        java.io.File userDir = new java.io.File(home, ".local/share/maverick-dictionary");
+        java.io.File userDb  = new java.io.File(userDir, "MasterSergeantDB.db");
+        if (userDb.exists()) return userDb.getAbsolutePath();
+        java.io.File bundled = findBundledDatabase();
+        if (bundled != null && bundled.exists()) {
+            try {
+                userDir.mkdirs();
+                java.nio.file.Files.copy(bundled.toPath(), userDb.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                System.out.println("Database copied to: " + userDb);
+                return userDb.getAbsolutePath();
+            } catch (Exception e) {
+                System.err.println("DB copy failed: " + e.getMessage());
+                return bundled.getAbsolutePath();
+            }
+        }
+        return properties.getProperty("db.path", "MasterSergeantDB.db");
+    }
+
+    private java.io.File findBundledDatabase() {
+        String[] paths = {
+            "/opt/maverick-dictionary/lib/MasterSergeantDB.db",
+            "/opt/master-sergeant-dictionary/lib/MasterSergeantDB.db",
+            "MasterSergeantDB.db"
+        };
+        for (String p : paths) {
+            java.io.File f = new java.io.File(p);
+            if (f.exists()) return f;
+        }
+        try {
+            java.io.File jarDir = new java.io.File(
+                ConfigManager.class.getProtectionDomain()
+                    .getCodeSource().getLocation().toURI()).getParentFile();
+            for (java.io.File d = jarDir; d != null; d = d.getParentFile()) {
+                java.io.File db = new java.io.File(d, "MasterSergeantDB.db");
+                if (db.exists()) return db;
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
 }

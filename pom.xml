@@ -10,7 +10,7 @@
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>Dictionary Application</name>
+    <name>Maverick Linux Dictionary</name>
     <description>JavaFX English Dictionary — Master Sergeant</description>
 
     <properties>
